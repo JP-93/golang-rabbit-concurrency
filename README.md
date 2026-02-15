@@ -35,12 +35,11 @@ A aplicação está totalmente containerizada e pronta para uso.
 #### Passos
 ```bash
 # 1. Clone o repositório
-git clone <git@github.com:JP-93/golang-rabbit-concurrency.git>
+git clone <golang-rabbit-concurrency.git>
 cd <golang-rabbit-concurrency>
 
 # 2. Suba todos os serviços (RabbitMQ + Worker App)
 docker compose up -d
-
 # 3. Aguarde ~10 segundos até tudo estar pronto
 ```
 
@@ -58,8 +57,13 @@ Deixe essa janela aberta para ver o processamento em tempo real.
 
 #### Publicar mensagens de teste
 
+**Não esqueça de criar as filas via script sh, sem as filas a aplicação não funciona**
+
 **Em outra janela do terminal**, execute:
 ```bash
+#Cria as filas no rabbitMQ
+./scripts/queue.sh
+
 # Uma mensagem customizada
 ./scripts/publish_message.sh "001" "processar dados" 1500
 
@@ -120,8 +124,14 @@ go run main.go
 
 Como está rodando localmente, os logs já aparecem no terminal onde você executou `go run main.go`.
 
+**Não esqueça de criar as filas via script sh, sem as filas a aplicação não funciona**
+
 **Para publicar mensagens**, abra outra janela do terminal:
 ```bash
+
+#Cria as filas no rabbitMQ
+./scripts/queue.sh
+
 # Mensagem única
 ./scripts/publish_message.sh "001" "teste local" 1000
 
